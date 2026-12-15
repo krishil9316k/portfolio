@@ -71,8 +71,35 @@ export const FLAGSHIP = [
   },
 ];
 
+// Client work: real businesses that hired me.
+export const CLIENTS = [
+  {
+    id: 'girbitez',
+    name: 'Gir Bitez Cafe',
+    where: 'Cafe · Junagadh',
+    year: 'Dec 2026',
+    status: 'Live · in daily use',
+    line: 'A cafe that takes orders straight from the table.',
+    body: 'I turned the cafe’s paper menu into a live ordering system. Guests scan the QR on their table, pick from 60 dishes and order from their phone. The table number fills in by itself and the order lands at the counter in real time. The staff run everything from their own dashboard: prices, dishes, photos and printed bills.',
+    did: [
+      ['60', 'dishes in 15 categories, searchable'],
+      ['60', 'food photos I created with AI'],
+      ['6', 'QR codes, 5 tables + 1 all-in-one; orders arrive live'],
+      ['1', 'staff dashboard with billing and printing'],
+    ],
+    stack: ['Supabase Realtime', 'Cloudflare Pages', 'JavaScript', 'AI imagery'],
+    url: 'https://gir-bitez.pages.dev',
+    cta: 'Open the live menu',
+    img: 'https://gir-bitez.pages.dev/img/',
+    hero: ['cheese-volcano-garlic-bread', 'pizza-blast-burger', 'cold-coffee-with-ice-cream'],
+    dishes: [['gir-classic-tea', 'Gir Classic Tea'], ['elaichi-royal-tea', 'Elaichi Royal Tea'], ['gir-vintage-cold-coffee', 'Gir Vintage Cold Coffee'], ['oreo-madness-shake', 'Oreo Madness Shake']],
+    color: '#E5A93B',
+  },
+];
+
 // The full index. cat: ai | web | bot | hw
 export const WORK = [
+  { t: 'Gir Bitez Cafe', cat: 'client', d: 'Client project: QR table ordering, a 60-dish menu with AI food photos, and a staff dashboard with billing.', tags: ['Supabase', 'Client'], url: 'https://gir-bitez.pages.dev', img: 'https://gir-bitez.pages.dev/img/cold-coffee-with-ice-cream.webp' },
   { t: 'Agent Office', cat: 'ai', d: 'My day runs here: Ruby and her agents plan my schedule, prepare checklists and remind me on my phone.', tags: ['Claude', 'Agents'] },
   { t: 'Chhotti GPT', cat: 'ai', d: 'My own ChatGPT-style assistant with streaming replies.', tags: ['Gemini', 'Streaming'] },
   { t: 'AI Waste Segregator', cat: 'hw', d: 'A webcam model sorts biodegradable from non-biodegradable waste and an Arduino tips the flap into the right bin.', tags: ['OpenCV', 'TensorFlow', 'Arduino'], video: JSD + 'waste-segregator.mp4' },
@@ -91,7 +118,7 @@ export const WORK = [
   { t: 'IoT Weather Station', cat: 'hw', d: 'An ESP32 with a DHT22 sensor that streams temperature and humidity to the cloud.', tags: ['ESP32', 'ThingSpeak'] },
 ];
 
-export const CATS = { all: 'All', ai: 'AI & agents', web: 'Web & tools', bot: 'Bots', hw: 'Robotics' };
+export const CATS = { all: 'All', client: 'Client work', ai: 'AI & agents', web: 'Web & tools', bot: 'Bots', hw: 'Robotics' };
 
 // How a day runs. These are real routines from my agent setup.
 export const DAY = [
