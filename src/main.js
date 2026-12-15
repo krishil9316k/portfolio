@@ -294,6 +294,8 @@ if (!reduced) {
   });
   // team counter counts up from 0
   { const el = $('#teamNum'), o = { v: 0 };
+    // Lock the number's width at its final value so counting 0 → 24 never pushes the text beside it.
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
     gsap.to(o, { v: TEAM_TOTAL, duration: 2, ease: 'power3.out', snap: { v: 1 }, onUpdate: () => { el.textContent = o.v; }, scrollTrigger: { trigger: '.team-count', start: 'top 80%' } }); }
   gsap.from('.dept li', { opacity: 0, y: 14, duration: 0.6, ease: 'power2.out', stagger: 0.03, scrollTrigger: { trigger: '.depts', start: 'top 80%' } });
   // footer wordmark rises
