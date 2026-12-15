@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initHero } from './hero.js';
 import { initSound } from './sound.js';
-import { FLAGSHIP, WORK, CATS, SOCIALS, EMAIL, DAY, STACK, CERTS, TEAM } from './data.js';
+import { FLAGSHIP, CLIENTS, WORK, CATS, SOCIALS, EMAIL, DAY, STACK, CERTS, TEAM } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
@@ -33,6 +33,26 @@ $('#flagships').innerHTML = FLAGSHIP.map((f, i) => `
       </div>
     </div>
     <div class="flag-art">${art(f)}</div>
+  </article>`).join('');
+
+$('#cases').innerHTML = CLIENTS.map((c) => `
+  <article class="case reveal" style="--c:${c.color}" id="c-${c.id}">
+    <div class="case-copy">
+      <div class="case-top mono"><span>${esc(c.where)}</span><span class="live"><i></i>${esc(c.status)}</span></div>
+      <h3>${esc(c.name)}</h3>
+      <p class="line1">${esc(c.line)}</p>
+      <p class="body">${esc(c.body)}</p>
+      <ul class="did">${c.did.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+      <ul class="chips">${c.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      <div class="case-cta"><a class="btn primary magnetic" href="${esc(c.url)}" target="_blank" rel="noopener" data-cursor="Open">${esc(c.cta)} ${arrow}</a><span class="mono yr">${esc(c.year)}</span></div>
+    </div>
+    <div class="case-art" aria-hidden="true">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url.replace('https://', ''))}</span></div>
+        <div class="mini"><div class="mini-copy"><b>Gir Bitez</b><b class="g">Cafe</b><small>Kadak chai, thick cold coffee, loaded fries, made fresh in Junagadh.</small><span class="pill">See Gir specials</span></div>
+        <div class="mini-pics">${c.hero.map((h, i) => `<img class="p${i}" src="${esc(c.img + h)}.webp" alt="" loading="lazy">`).join('')}</div></div></div>
+      <div class="phone"><div class="ph-top"><span>GIR BITEZ</span><em>Table 3</em></div><div class="ph-grid">${c.dishes.map(([f, n]) => `<div class="dish"><img src="${esc(c.img + f)}.webp" alt="" loading="lazy"><span>${esc(n)}</span><i>+ Add</i></div>`).join('')}</div><div class="ph-cart">Order sent to counter ✓</div></div>
+      <div class="glow"></div>
+    </div>
   </article>`).join('');
 
 function art(f) {
