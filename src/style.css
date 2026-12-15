@@ -315,6 +315,7 @@ section{position:relative}
 .team-count{display:flex;align-items:flex-end;gap:18px}
 .team-count b{font-size:clamp(140px,22vw,340px);line-height:.78;font-weight:700;letter-spacing:-.07em;
   background:linear-gradient(120deg,#8b9cff 0%,#5eead4 70%,#d4ff3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.team-count b{display:inline-block;font-variant-numeric:tabular-nums;text-align:right}
 .team-count span{font:400 italic clamp(26px,2.8vw,42px)/1 var(--serif);color:var(--tx);padding-bottom:.4em}
 .team-lead{max-width:560px;color:var(--mut);font-size:clamp(17px,1.5vw,21px)}
 .team-lead b{color:var(--teal)}
