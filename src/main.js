@@ -15,9 +15,9 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 
 // ------------------------------------------------------------ content
-$('#marquee').innerHTML = [...STACK, ...STACK].map((s) => `<span>${esc(s)}</span>`).join('');
 
-const COLORS = { ovrix: '#5EEAD4', kaapo: '#8B9CFF', godview: '#7CC4FF', ruby: '#F472B6', saathi: '#34d399' };
+const COLORS = { ovrix: '#7CF5C8', kaapo: '#9DB6FF', godview: '#7CC4FF', ruby: '#F79BD3', saathi: '#5EE0A8' };
+const check = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 $('#flagships').innerHTML = FLAGSHIP.map((f, i) => `
   <article class="flag reveal" style="--c:${COLORS[f.id]}" data-art="${f.art}" id="p-${f.id}">
     <div class="flag-copy">
@@ -29,7 +29,7 @@ $('#flagships').innerHTML = FLAGSHIP.map((f, i) => `
       <div style="display:grid;gap:22px">
         <p class="body">${esc(f.body)}</p>
         <ul class="chips">${f.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-        ${f.url ? `<div><a class="btn primary magnetic" href="${esc(f.url)}" target="_blank" rel="noopener" data-cursor="Open">${esc(f.cta)} ${arrow}</a></div>` : '<div><span class="mono" style="color:var(--dim)">Pilot with family · public launch soon</span></div>'}
+        ${f.url ? `<div><a class="btn primary magnetic" href="${esc(f.url)}" target="_blank" rel="noopener" data-cursor="Open">${esc(f.cta)} ${arrow}</a></div>` : '<div><span class="mono soon">Pilot with family · public launch soon</span></div>'}
       </div>
     </div>
     <div class="flag-art">${art(f)}</div>
@@ -50,7 +50,7 @@ $('#cases').innerHTML = CLIENTS.map((c) => `
       <div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url.replace('https://', ''))}</span></div>
         <div class="mini"><div class="mini-copy"><b>Gir Bitez</b><b class="g">Cafe</b><small>Kadak chai, thick cold coffee, loaded fries, made fresh in Junagadh.</small><span class="pill">See Gir specials</span></div>
         <div class="mini-pics">${c.hero.map((h, i) => `<img class="p${i}" src="${esc(c.img + h)}.webp" alt="" loading="lazy">`).join('')}</div></div></div>
-      <div class="phone"><div class="ph-top"><span>GIR BITEZ</span><em>Table 3</em></div><div class="ph-grid">${c.dishes.map(([f, n]) => `<div class="dish"><img src="${esc(c.img + f)}.webp" alt="" loading="lazy"><span>${esc(n)}</span><i>+ Add</i></div>`).join('')}</div><div class="ph-cart">Order sent to counter ✓</div></div>
+      <div class="phone"><div class="ph-top"><span>GIR BITEZ</span><em>Table 3</em></div><div class="ph-grid">${c.dishes.map(([f, n]) => `<div class="dish"><img src="${esc(c.img + f)}.webp" alt="" loading="lazy"><span>${esc(n)}</span><i>+ Add</i></div>`).join('')}</div><div class="ph-cart">${check} Order sent to counter</div></div>
       <div class="glow"></div>
     </div>
   </article>`).join('');
@@ -102,6 +102,7 @@ $('#filters').innerHTML = Object.entries(CATS).map(([k, v], i) =>
   `<button role="tab" aria-selected="${i === 0}" data-f="${k}">${v}<sup>${k === 'all' ? WORK.length : counts[k] || 0}</sup></button>`).join('');
 $('#rows').innerHTML = WORK.map((w, i) => `
   <li data-cat="${w.cat}"><button type="button" data-i="${i}" ${w.img ? `data-img="${w.img}"` : ''} data-cursor="View">
+    <span class="r-n">${String(i + 1).padStart(2, '0')}</span>
     <span class="r-t">${esc(w.t)}</span>
     <span class="r-d">${esc(w.d)}</span>
     <span class="r-c mono">${esc(CATS[w.cat])}${arrow}</span>
@@ -143,14 +144,29 @@ drawer.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) 
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
 
 // day
-$('#dayList').innerHTML = DAY.map(([t, who, what], i) =>
-  `<li class="reveal ${i === DAY.length - 1 ? 'last' : ''}"><span class="t">${esc(t)}</span><span class="who mono">${esc(who)}</span><span class="what">${esc(what)}</span></li>`).join('');
+const WHO_C = { Ruby: '#F79BD3', Watchdog: '#F5C451', Manager: '#7CF5C8', Support: '#9DB6FF', 'All agents': '#C9B8FF' };
+$('#dayList').innerHTML = DAY.map(([t, who, what]) =>
+  `<li data-t="${esc(t)}"><span class="t">${esc(t)}</span><span class="w" style="--c:${WHO_C[who] || '#7CF5C8'}">${esc(who)}</span><span class="d">${esc(what)}</span></li>`).join('');
 
 // team: org chart built from TEAM; counts come from the data, never typed by hand
 const TEAM_TOTAL = 1 + TEAM.depts.reduce((a, d) => a + d.agents.length, 0);
 const TEAM_LIVE = 1 + TEAM.depts.reduce((a, d) => a + d.agents.filter((x) => x.s === 'live').length, 0);
 $('#teamNum').textContent = TEAM_TOTAL;
 $('#teamLive').textContent = TEAM_LIVE;
+$('#navLive').textContent = TEAM_LIVE;
+$('#offLive').textContent = TEAM_LIVE;
+$('#offAll').textContent = TEAM_TOTAL;
+$('#deptsMini').innerHTML = TEAM.depts.map((d) => {
+  const live = d.agents.filter((a) => a.s === 'live').length;
+  return `<li><b>${esc(d.name)}</b><span class="n">${live}/${d.agents.length} live</span><small>${esc(d.note)} · ${d.agents.map((a) => esc(a.n)).join(', ')}</small><span class="bar"><i style="--p:0" data-p="${(live / d.agents.length).toFixed(3)}"></i></span></li>`;
+}).join('');
+$('#offBar').dataset.p = (TEAM_LIVE / TEAM_TOTAL).toFixed(3);
+// fill the bars when the panel scrolls in
+new IntersectionObserver((es, o) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  $$('[data-p]', e.target).forEach((b) => b.style.setProperty('--p', b.dataset.p));
+  o.unobserve(e.target);
+}), { threshold: 0.3 }).observe($('.office'));
 const STATE = { live: 'Live', soon: 'Coming online', paused: 'Paused' };
 $('#org').innerHTML = `
   <div class="org-top">
@@ -168,18 +184,18 @@ $('#org').innerHTML = `
   <p class="org-key mono"><span><i class="led live"></i>Live</span><span><i class="led soon"></i>Coming online</span><span><i class="led paused"></i>Paused</span></p>`;
 
 // tools
-$('#stack').innerHTML = STACK.map((s) => `<li>${esc(s)}</li>`).join('');
+$('#stack').innerHTML = STACK.map((s, i) => `<li><small>${String(i + 1).padStart(2, '0')}</small>${esc(s)}</li>`).join('');
 $('#certs').innerHTML = CERTS.map(([t, by, y]) => `<li><b>${esc(t)}</b><span>${esc(by)} · ${esc(y)}</span></li>`).join('');
 
 // contact
 $('#mail').href = `mailto:${EMAIL}`;
 $('#mail').textContent = EMAIL;
 $('#copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(EMAIL); $('#copy').textContent = 'Copied ✓'; } catch { $('#copy').textContent = EMAIL; }
+  try { await navigator.clipboard.writeText(EMAIL); $('#copy').textContent = 'Copied'; } catch { $('#copy').textContent = EMAIL; }
   setTimeout(() => { $('#copy').textContent = 'Copy email'; }, 2000);
 };
 $('#socials').innerHTML = SOCIALS.map((s) => s.url
-  ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener" data-cursor="Open"><b>${esc(s.name)}</b><i>${esc(s.handle)} ↗</i></a></li>`
+  ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener" data-cursor="Open"><b>${esc(s.name)}</b><i>${esc(s.handle)}</i></a></li>`
   : `<li><span class="soon"><b>${esc(s.name)}</b><i>${esc(s.handle)} · soon</i></span></li>`).join('');
 
 // ------------------------------------------------------------ clock: is Krishil asleep?
@@ -194,7 +210,11 @@ function tickClock() {
   $('#navClock').textContent = text;
   $('#dayClock').textContent = text;
   $('#heroState').textContent = asleep ? 'Krishil is asleep · agents are working' : 'Krishil is building · agents are working';
-  $('#dayState').textContent = asleep ? "I'm asleep, and my agents are still working" : "I'm probably building something, and my agents are working alongside";
+  $('#dayState').textContent = asleep ? "I'm asleep right now. My agents are still working." : "I'm probably building something. My agents are working alongside.";
+  // highlight the routine that matches the time of day
+  const rows = $$('#dayList li');
+  const pick = asleep ? rows.length - 1 : h < 21 ? (h < 9 ? 0 : 1) : 4;
+  rows.forEach((r, i) => r.classList.toggle('now', i === pick));
 }
 tickClock();
 setInterval(tickClock, 20000);
@@ -261,35 +281,25 @@ try {
 }
 ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (s) => hero?.setScroll(s.progress) });
 
-// ------------------------------------------------------------ boot + reveals
-function boot() {
-  const n = { v: 0 };
-  const bootEl = $('#boot');
-  if (reduced) { bootEl.remove(); intro(); return; }
-  gsap.to(n, {
-    v: 100, duration: 1.4, ease: 'power2.inOut',
-    onUpdate: () => { $('#bootN').textContent = String(Math.round(n.v)).padStart(3, '0'); $('#bootBar').style.width = n.v + '%'; },
-    onComplete: () => { bootEl.classList.add('done'); setTimeout(() => bootEl.remove(), 1100); intro(); },
-  });
-}
+// ------------------------------------------------------------ intro + reveals (no boot screen: the page is usable at once)
 function intro() {
-  gsap.to('.hero .line > span', { y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.09, delay: 0.15 });
-  gsap.from('.hero-meta, .kicker, .hero-foot', { opacity: 0, y: 24, duration: 1, ease: 'expo.out', stagger: 0.1, delay: 0.6 });
+  if (reduced) return;
+  gsap.to('.hero .line > span', { y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.05 });
+  gsap.from('.hero .chapter, .hero .lead, .hero-cta, .hero-foot', { opacity: 0, y: 20, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay: 0.35 });
 }
-document.fonts?.ready.then(boot) ?? boot();
+intro();
 
 if (!reduced) {
   $$('.reveal').forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   gsap.to('.contact .line > span', { y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.contact', start: 'top 70%' } });
   // portrait: unmask + slow zoom
   gsap.fromTo('.portrait', { clipPath: 'inset(18% 12% 18% 12% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none', scrollTrigger: { trigger: '.portrait', start: 'top 90%', end: 'top 30%', scrub: true } });
-  gsap.to('.portrait img', { scale: 1, ease: 'none', scrollTrigger: { trigger: '.portrait', start: 'top bottom', end: 'bottom top', scrub: true } });
   // early builds strip: horizontal scroll on wide screens
   ScrollTrigger.matchMedia({
     '(min-width: 901px)': () => {
       const strip = $('#strip');
       const dist = () => strip.scrollWidth - innerWidth;
-      gsap.to(strip, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: strip, start: 'center center', end: () => '+=' + dist(), scrub: 0.6, pin: true, invalidateOnRefresh: true } });
+      gsap.to(strip, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.film', start: 'center center', end: () => '+=' + dist(), scrub: 0.6, pin: true, pinType: 'transform', invalidateOnRefresh: true } });
     },
   });
   // team counter counts up from 0
@@ -343,8 +353,14 @@ $$('.flag').forEach((card) => card.addEventListener('pointermove', (e) => {
   const el = $('#orbArt'), st = $('#orbState');
   if (!el) return;
   const states = [['idle', 'idle'], ['listening', 'listening'], ['speaking', 'speaking'], ['idle', 'remembering']];
-  let i = 0;
-  setInterval(() => { const [s, label] = states[i++ % states.length]; el.dataset.s = s; st.textContent = label; }, 2200);
+  let i = 0, timer = null;
+  if (reduced) return;
+  // runs only while the card is on screen
+  new IntersectionObserver(([e]) => {
+    el.classList.toggle('run', e.isIntersecting);
+    if (e.isIntersecting && !timer) timer = setInterval(() => { const [s, label] = states[i++ % states.length]; el.dataset.s = s; st.textContent = label; }, 2200);
+    else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+  }).observe(el);
 })();
 
 // Saathi: play the chat when it scrolls in
@@ -390,20 +406,23 @@ if (fine && !reduced) {
     if (l) lab.textContent = l;
   });
   $$('.magnetic').forEach((b) => {
+    // quickTo reuses one tween per axis instead of creating a new tween on every pointer move
+    const qx = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3.out' }), qy = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3.out' });
     b.addEventListener('pointermove', (e) => {
       const r = b.getBoundingClientRect();
-      gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4, ease: 'power3.out' });
+      qx((e.clientX - r.left - r.width / 2) * 0.25); qy((e.clientY - r.top - r.height / 2) * 0.35);
     });
-    b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1,0.4)' }));
+    b.addEventListener('pointerleave', () => { qx(0); qy(0); });
   });
   const peek = $('#peek'), pimg = $('img', peek);
   const pp = { x: 0, y: 0 };
   $('#rows').addEventListener('pointermove', (e) => { pp.x = e.clientX; pp.y = e.clientY; });
   gsap.ticker.add(() => {
     // keep the preview on screen: flip to the left of the cursor near the right edge
+    if (!peek.classList.contains('on')) return;
     const x = pp.x + 324 > innerWidth ? pp.x - 324 : pp.x + 24;
-    peek.style.left = x + 'px';
-    peek.style.top = Math.max(12, Math.min(pp.y - 110, innerHeight - 240)) + 'px';
+    const y = Math.max(12, Math.min(pp.y - 110, innerHeight - 240));
+    peek.style.transform = `translate3d(${x}px,${y}px,0)`; // transform only: no layout work per frame
   });
   $('#rows').addEventListener('pointerover', (e) => {
     const b = e.target.closest('button[data-img]');
@@ -438,7 +457,7 @@ if (fine && !reduced) {
     const r = f ? f() : `command not found: ${esc(c)}. Try "help".`;
     if (r !== null) print(r, f ? '' : 'e');
   };
-  print("Welcome to my control room. Type 'help' to see what I can tell you.");
+  print("Welcome to my control room. Type 'help', or tap a command above.");
   form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); input.value = ''; });
   $('#termChips').innerHTML = ['help', 'now', 'projects', 'agents', 'contact', 'sleep'].map((c) => `<button type="button">${c}</button>`).join('');
   $('#termChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) run(b.textContent); });
@@ -446,3 +465,19 @@ if (fine && !reduced) {
 
 function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
 addEventListener('load', () => ScrollTrigger.refresh());
+
+// Ovrix agent diagram: dashed lines and packets move only while the card is on screen
+(function agents() {
+  const wrap = $('.art-agents'), svg = wrap && $('svg', wrap);
+  if (!svg) return;
+  svg.pauseAnimations?.();
+  if (reduced) return;
+  new IntersectionObserver(([e]) => {
+    wrap.classList.toggle('run', e.isIntersecting);
+    e.isIntersecting ? svg.unpauseAnimations?.() : svg.pauseAnimations?.();
+  }).observe(wrap);
+})();
+
+// Client case mock: settles into place when it scrolls in (also on phones, where there is no hover)
+new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { threshold: 0.35 })
+  .observe($('.case-art') || document.createElement('i'));

@@ -3,12 +3,12 @@
 import * as THREE from 'three';
 
 const NODES = [
-  { name: 'Ovrix', color: '#5EEAD4' },
-  { name: 'Kaapo', color: '#8B9CFF' },
-  { name: 'KRISHIL edu hub', color: '#FFD166' },
+  { name: 'Ovrix', color: '#7CF5C8' },
+  { name: 'Kaapo', color: '#9DB6FF' },
+  { name: 'KRISHIL edu hub', color: '#F5C451' },
   { name: 'God View', color: '#7CC4FF' },
-  { name: 'Saathi', color: '#FF9F7A' },
-  { name: 'Ruby', color: '#F472B6' },
+  { name: 'Saathi', color: '#FFB86B' },
+  { name: 'Ruby', color: '#F79BD3' },
 ];
 
 const coreVert = `
@@ -40,7 +40,7 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x07080b, 0.035);
+  scene.fog = new THREE.FogExp2(0x07090c, 0.03);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
   camera.position.set(0, 0.4, 11);
 
@@ -50,18 +50,29 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
   // core
   const coreMat = new THREE.ShaderMaterial({
     vertexShader: coreVert, fragmentShader: coreFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uA: { value: new THREE.Color('#5EEAD4') }, uB: { value: new THREE.Color('#8B9CFF') } },
+    uniforms: { uTime: { value: 0 }, uA: { value: new THREE.Color('#7CF5C8') }, uB: { value: new THREE.Color('#8B6CFF') } },
   });
   const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, 24), coreMat);
   world.add(core);
   const shell = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.9, 1)),
-    new THREE.LineBasicMaterial({ color: 0x8b9cff, transparent: true, opacity: 0.28 }),
+    new THREE.LineBasicMaterial({ color: 0xc9b8ff, transparent: true, opacity: 0.22 }),
   );
   world.add(shell);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial('#5EEAD4'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55 }));
-  glow.scale.set(9, 9, 1);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial('#8B6CFF'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55 }));
+  glow.scale.set(11, 11, 1);
   world.add(glow);
+
+  // two wide tilted rings around the core (the cinematic 'planet' look)
+  const bigRings = [[6.2, 2.0, -0.24, 0xc9b8ff, 0.26], [7.4, 2.6, 0.16, 0xffffff, 0.12]].map(([rx, rz, tilt, col, op]) => {
+    const r = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(Array.from({ length: 220 }, (_, k) => { const a = (k / 220) * Math.PI * 2; return new THREE.Vector3(Math.cos(a) * rx, 0, Math.sin(a) * rz); })),
+      new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op }),
+    );
+    r.rotation.set(0.32, 0, tilt);
+    world.add(r);
+    return r;
+  });
 
   // orbits + nodes
   const nodes = NODES.map((n, i) => {
@@ -113,7 +124,7 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
 
   // interaction
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  if (!reduced) addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   let scrollP = 0, mobile = false, baseY = 0; // 0..1 how far the hero has scrolled away
   let running = true, visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
@@ -125,18 +136,17 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
     camera.aspect = w / h;
     // keep everything in frame on narrow phones
     mobile = w < 900;
-    camera.position.z = w < 700 ? 17 : 11;
-    world.position.x = mobile ? 0 : 2.7;
-    baseY = mobile ? 3.2 : 0;
+    camera.position.z = w < 700 ? 19 : 13;
+    world.position.x = 0;
+    baseY = w < 700 ? 2.6 : 1.25;
     camera.updateProjectionMatrix();
+    if (reduced) draw(4);
   }
-  resize();
-  addEventListener('resize', resize);
 
   const tmp = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), mid = new THREE.Vector3();
   const t0 = performance.now();
   function nodePos(n, t, out) {
-    const ang = n.phase + t * n.speed * (reduced ? 0.3 : 1);
+    const ang = n.phase + t * n.speed;
     out.set(Math.cos(ang) * n.radius, 0, Math.sin(ang) * n.radius).applyEuler(n.tilt);
     return out;
   }
@@ -144,7 +154,10 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
   function frame() {
     requestAnimationFrame(frame);
     if (!running || !visible) return;
-    const t = (performance.now() - t0) / 1000;
+    draw((performance.now() - t0) / 1000);
+  }
+  // one frame of the scene at time t; with reduced motion only this runs, once, and nothing moves
+  function draw(t) {
     coreMat.uniforms.uTime.value = t;
     core.rotation.y = t * 0.12;
     shell.rotation.y = -t * 0.06;
@@ -156,7 +169,7 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
     // pulses ride a gentle arc from the core to a node (or back)
     for (let i = 0; i < PULSES; i++) {
       const p = pulseState[i];
-      p.t += p.speed * 0.016 * (reduced ? 0.4 : 1);
+      p.t += p.speed * 0.016;
       if (p.t > 1) { p.t = 0; p.node = (Math.random() * nodes.length) | 0; p.back = Math.random() < 0.35; }
       const n = nodes[p.node];
       b.copy(n.dot.position);
@@ -181,6 +194,7 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
     world.scale.setScalar(1 - scrollP * 0.25);
     world.position.y = baseY + scrollP * 2.2;
     stars.rotation.y = t * 0.004;
+    bigRings[0].rotation.y = t * 0.03; bigRings[1].rotation.y = -t * 0.02;
 
     renderer.render(scene, camera);
 
@@ -193,12 +207,14 @@ export function initHero(canvas, labelsEl, { reduced = false } = {}) {
       const x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h;
       n.label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       // keep labels away from the headline: hidden on phones, faded over the text column on desktop
-      const overText = x < w * 0.5;
-      n.label.style.opacity = mobile ? 0 : Math.max(0, (behind ? 0.25 : overText ? 0.12 : 1) - scrollP * 1.5);
+      const overText = y > h * 0.52;
+      n.label.style.opacity = mobile ? 0 : Math.max(0, (behind ? 0.25 : overText ? 0.1 : 1) - scrollP * 1.5);
     }
   }
-  frame();
-  return { setScroll(p) { scrollP = p; } };
+  resize();
+  addEventListener('resize', resize);
+  if (!reduced) frame();
+  return { setScroll(p) { scrollP = p; if (reduced) draw(4); } };
 }
 
 function radial(hex) {
