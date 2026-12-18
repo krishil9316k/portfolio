@@ -82,8 +82,9 @@ em{font-style:normal;color:var(--mint)}
 .hero-labels .node{position:absolute;left:0;top:0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c);padding:4px 8px 4px 14px;white-space:nowrap;margin:-10px 0 0 10px}
 .hero-labels .node:before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:var(--c)}
 .hero-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding:0 var(--pad) clamp(28px,4vh,48px)}
-.h1{font:700 clamp(48px,8.6vw,136px)/.92 var(--display);letter-spacing:-.045em;text-wrap:balance}
-.h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.h1{font:700 clamp(42px,7.4vw,118px)/.92 var(--display);letter-spacing:-.045em}
+/* fixed line breaks: the headline keeps its shape when the web font swaps in (no layout shift) */
+.h1 .line{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
 .h1 .line>span{display:inline-block}
 .lead{max-width:56ch;color:var(--mut);font-size:clamp(16px,1.35vw,19px)}
 .lead a{color:var(--tx);text-decoration-color:var(--mint);text-underline-offset:4px}
