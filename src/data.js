@@ -176,3 +176,24 @@ export const TEAM = {
     ] },
   ],
 };
+
+// Web archive: every site shipped before (and alongside) Ovrix, oldest first. Screenshots live on ovrix.in.
+const SHOT = 'https://www.ovrix.in/assets/sites/';
+export const SITES = [
+  { name: 'My first portfolio', when: 'Jul 2026', kind: 'Personal', img: SHOT + 'old-portfolio.avif', host: 'krishil9316k.github.io', url: 'https://krishil9316k.github.io/krishil9316k.io/', status: 'live',
+    line: 'Robotics and bot developer site with a power-on boot screen, sound and my hardware builds.' },
+  { name: 'GYC community', when: 'Jul 2026', kind: 'Community', img: SHOT + 'gyc.avif', host: 'discord.gg/gyc', status: 'built',
+    line: 'React site for a Discord server: music player, live member stats, voting and a join button.' },
+  { name: 'SIGNAL', when: 'Aug 2026', kind: 'Studio v1', img: SHOT + 'signal.avif', host: 'signal studio', status: 'retired',
+    line: 'My first studio site: 8 service channels, order form into Supabase, Stripe and Razorpay plans.' },
+  { name: 'Wave Studio', when: 'Oct 2026', kind: 'Studio v2', img: SHOT + 'wave-studio.avif', host: 'krishil9316k.github.io', url: 'https://krishil9316k.github.io/WAVE-STUDIO/', status: 'live',
+    line: 'The rebrand: new colour, sharper channel selector. It became Ovrix a month later.' },
+  { name: 'Cup2Eat store', when: 'Nov 2026', kind: 'Client pitch', img: SHOT + 'cup2eat.avif', host: 'cup2eat demo', url: 'https://claude.ai/artifact/A1VVv8wfBNNGUAMrF3wBjW', status: 'live',
+    line: 'Working e-commerce demo built to win a job: flavours, pack sizes, cart and WhatsApp ordering.' },
+  { name: 'KRISHIL Studio', when: 'Nov 2026', kind: 'Shop automation', img: SHOT + 'krishil-studio.avif', phone: true, host: 'krishil studio', status: 'private',
+    line: 'Phone app for my print shop: upload a photo and the Manager hands it to the Instagram and WhatsApp agents.' },
+  { name: 'KRISHIL Edu Hub', when: 'Dec 2026', kind: 'Shop website', img: SHOT + 'edu-hub-store.avif', host: 'krishil-eduhub.vercel.app', url: 'https://krishil-eduhub.vercel.app', status: 'live',
+    line: 'Website and stationery store for my shop, with a rate list and a page to send files to print.' },
+  { name: 'RV Infotech billing', when: 'Dec 2026', kind: 'Business tool', img: SHOT + 'rv-infotech.avif', host: 'rv infotech', status: 'built',
+    line: 'Billing and stock system for a computer shop: tax invoices, item rows from stock, bank details, print to PDF.' },
+];

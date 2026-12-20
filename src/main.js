@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initHero } from './hero.js';
 import { initSound } from './sound.js';
-import { FLAGSHIP, CLIENTS, WORK, CATS, SOCIALS, EMAIL, DAY, STACK, CERTS, TEAM } from './data.js';
+import { SITES, FLAGSHIP, CLIENTS, WORK, CATS, SOCIALS, EMAIL, DAY, STACK, CERTS, TEAM } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
@@ -280,6 +280,18 @@ try {
   $('#heroGL').remove();
 }
 ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (s) => hero?.setScroll(s.progress) });
+
+
+// ------------------------------------------------------------ web archive
+const ST = { live: ['Live', 'live'], built: ['Built', 'soon'], retired: ['Retired', 'paused'], private: ['Private tool', 'soon'] };
+$('#sites').innerHTML = SITES.map((x, i) => {
+  const [label, led] = ST[x.status];
+  const shot = `<div class="win${x.phone ? ' tall' : ''}"><div class="win-bar"><i></i><i></i><i></i><span>${esc(x.host)}</span></div><div class="win-img"><img src="${esc(x.img)}" alt="${esc(x.name)} home screen" width="${x.phone ? 220 : 520}" height="${x.phone ? 307 : 325}" loading="lazy" decoding="async"></div></div>`;
+  const body = `<div class="site-meta mono"><span>${String(i + 1).padStart(2, '0')} · ${esc(x.when)}</span><span class="st"><i class="led ${led}" aria-hidden="true"></i>${label}</span></div><h3>${esc(x.name)}</h3><p class="kind mono">${esc(x.kind)}</p><p>${esc(x.line)}</p>`;
+  return x.url
+    ? `<li class="site reveal"><a href="${esc(x.url)}" target="_blank" rel="noopener" data-cursor="Visit">${shot}${body}<span class="go mono">Visit site ${arrow}</span></a></li>`
+    : `<li class="site reveal"><div class="site-in">${shot}${body}</div></li>`;
+}).join('');
 
 // ------------------------------------------------------------ intro + reveals (no boot screen: the page is usable at once)
 function intro() {
