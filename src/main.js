@@ -185,7 +185,7 @@ $('#org').innerHTML = `
 
 // tools
 $('#stack').innerHTML = STACK.map((s, i) => `<li><small>${String(i + 1).padStart(2, '0')}</small>${esc(s)}</li>`).join('');
-$('#certs').innerHTML = CERTS.map(([t, by, y]) => `<li><b>${esc(t)}</b><span>${esc(by)} · ${esc(y)}</span></li>`).join('');
+$('#certs').innerHTML = CERTS.map(([t, by, y, url]) => `<li><b>${esc(t)}</b><span>${esc(by)} · ${esc(y)}</span>${url ? `<a class="verify mono" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Verify ${esc(t)} on ${esc(by.split(' · ').pop())}">Verify ${arrow}</a>` : ''}</li>`).join('');
 
 // contact
 $('#mail').href = `mailto:${EMAIL}`;

@@ -392,7 +392,11 @@ h1,h2,h3{text-wrap:balance}
 .stack li small{font:500 11.5px var(--mono);color:var(--mint);letter-spacing:.1em}
 .stack li:hover{background:var(--panel)}
 .certs{list-style:none;border-top:1px solid var(--line)}
-.certs li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:4px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.certs b,.certs span{grid-column:1}
+.certs .verify{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);text-decoration:none}
+.certs .verify svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.certs .verify:hover svg{transform:translate(2px,-2px)}
 .certs b{font:600 17px var(--display);letter-spacing:-.01em}
 .certs span{color:var(--dim);font-size:14px}
 @media (max-width:900px){.tools-grid{grid-template-columns:1fr}.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
