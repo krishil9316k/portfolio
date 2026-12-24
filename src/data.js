@@ -134,6 +134,7 @@ export const STACK = ['Python', 'JavaScript', 'Node.js', 'Three.js', 'Flutter', 
 
 // Newest first. url = the issuer's own verify page, where there is one.
 export const CERTS = [
+  ['AI Foundations', 'OpenAI · OpenAI Academy', 'Dec 2026'],
   ['Building with the Claude API', 'Anthropic · Claude Academy', 'Dec 2026', 'https://academy.claude.com/verify/2f1ced107d621bb3d9bb7e9bc6ba0df8'],
   ['AI Fluency: Framework and Foundations', 'Anthropic · Claude Academy', 'Dec 2026', 'https://academy.claude.com/verify/02212d298f3840525c16daf43944ae4a'],
   ['AI Tools and ChatGPT Workshop', 'BE10X', 'Jul 2026'],
